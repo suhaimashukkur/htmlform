@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="reg(event)">
+        <h1>reg</h1>
+        <input type="email" id="email">
+        <input type="password" id="password">
+        <button type="submit">reg</button>
+    </form>
+
+    <script>
+        async function reg(e){
+            e.preventDefault();
+            let email=document.getElementById('email').value;
+            let password=document.getElementById('password').value;
+
+            let result= await fetch('/register',{
+                method:'post',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({
+                    email:email,
+                    password:password
+                })
+            })
+
+            let data=await result.json();
+            alert(data.message)
+        }
+    </script>
+</body>
+</html>
